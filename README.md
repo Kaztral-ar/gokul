@@ -13,7 +13,6 @@ Personal portfolio of Gokul (Kaztral) — developer and BDS student.
 - Sir Lancebot
 - Python Utility Bot
 - Advanced Filter Bot
-- Number Rush
 
 
 ## ☕ Support
