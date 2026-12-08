@@ -22,21 +22,16 @@
 </main>
 
 <div class="profile-modal" id="profile-modal" aria-hidden="true">
-<div class="profile-backdrop" data-close-preview></div>
-<section class="profile-preview" role="dialog" aria-modal="true" aria-labelledby="preview-name">
-<button class="preview-close" type="button" aria-label="Close preview" data-close-preview>×</button>
+<section class="profile-preview" role="dialog" aria-labelledby="preview-name">
+<button class="preview-close" type="button" aria-label="Close preview">×</button>
 <div class="preview-avatar" id="preview-avatar">𝕏</div>
-<p class="preview-eyebrow">SOCIAL PROFILE</p>
-<h2 id="preview-name">X / Twitter</h2>
-<p class="preview-handle" id="preview-handle">@k4tral</p>
-<p class="preview-description" id="preview-description">Follow along for updates and posts.</p>
-<a class="preview-visit" id="preview-visit" href="https://x.com/k4tral" target="_blank" rel="noopener noreferrer">Visit profile <span aria-hidden="true">↗</span></a>
+<div class="preview-info"><h2 id="preview-name">X / Twitter</h2><p class="preview-handle" id="preview-handle">@k4tral</p><p class="preview-description" id="preview-description">Posts, thoughts and updates.</p></div>
+<a class="preview-visit" id="preview-visit" href="https://x.com/k4tral" target="_blank" rel="noopener noreferrer">Visit on X ↗</a>
 </section>
 </div>
-
 <script>
 (() => {
-  const modal = document.getElementById('profile-modal');
+  const popup = document.getElementById('profile-modal');
   const name = document.getElementById('preview-name');
   const handle = document.getElementById('preview-handle');
   const description = document.getElementById('preview-description');
@@ -44,14 +39,25 @@
   const visit = document.getElementById('preview-visit');
   const profiles = {
     x: { name: 'X / Twitter', handle: '@k4tral', description: 'Posts, thoughts and updates.', avatar: '𝕏', url: 'https://x.com/k4tral', action: 'Visit on X' },
-    pinterest: { name: 'Pinterest', handle: 'Inspiration & collections', description: 'A place for ideas, visual inspiration and things worth saving.', avatar: 'P', url: 'https://pin.it/CyNjRTWF0', action: 'Open Pinterest' },
+    pinterest: { name: 'Pinterest', handle: 'Inspiration & collections', description: 'Ideas, visual inspiration and things worth saving.', avatar: 'P', url: 'https://pin.it/CyNjRTWF0', action: 'Open Pinterest' },
     github: { name: 'GitHub', handle: 'Kaztral-ar', description: 'Explore my code, open-source work and projects.', avatar: '⌘', url: 'https://github.com/Kaztral-ar', action: 'View GitHub' }
   };
-  let lastTrigger = null;
+  let activeTrigger = null;
+  function closePreview() {
+    popup.classList.remove('is-open');
+    popup.setAttribute('aria-hidden', 'true');
+    if (activeTrigger) activeTrigger.setAttribute('aria-expanded', 'false');
+    activeTrigger = null;
+  }
   function openPreview(key, trigger) {
     const profile = profiles[key];
     if (!profile) return;
-    lastTrigger = trigger;
+    if (activeTrigger === trigger && popup.classList.contains('is-open')) {
+      closePreview();
+      return;
+    }
+    if (activeTrigger) activeTrigger.setAttribute('aria-expanded', 'false');
+    activeTrigger = trigger;
     name.textContent = profile.name;
     handle.textContent = profile.handle;
     description.textContent = profile.description;
@@ -59,27 +65,40 @@
     avatar.className = 'preview-avatar preview-' + key;
     visit.href = profile.url;
     visit.textContent = profile.action + ' ↗';
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('modal-open');
-    document.querySelector('.preview-close').focus();
-  }
-  function closePreview() {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('modal-open');
-    if (lastTrigger) lastTrigger.focus();
+    trigger.setAttribute('aria-expanded', 'true');
+    popup.classList.add('is-open');
+    popup.setAttribute('aria-hidden', 'false');
+    const rect = trigger.getBoundingClientRect();
+    const popupWidth = Math.min(280, window.innerWidth - 28);
+    let left = rect.right + 12;
+    if (left + popupWidth > window.innerWidth - 14) left = rect.left - popupWidth - 12;
+    if (left < 14) left = Math.max(14, Math.min(rect.left, window.innerWidth - popupWidth - 14));
+    let top = rect.top + rect.height / 2 - 86;
+    top = Math.max(14, Math.min(top, window.innerHeight - 205));
+    if (window.innerWidth <= 600) {
+      left = Math.max(14, Math.min(rect.left, window.innerWidth - popupWidth - 14));
+      top = Math.min(rect.bottom + 9, window.innerHeight - 190);
+      if (top < 14) top = 14;
+    }
+    popup.style.left = left + 'px';
+    popup.style.top = top + 'px';
   }
   document.querySelectorAll('[data-social]').forEach(link => {
+    link.setAttribute('aria-expanded', 'false');
     link.addEventListener('click', event => {
       event.preventDefault();
       openPreview(link.dataset.social, link);
     });
   });
-  modal.querySelectorAll('[data-close-preview]').forEach(el => el.addEventListener('click', closePreview));
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && modal.classList.contains('is-open')) closePreview();
+  document.querySelector('.preview-close').addEventListener('click', closePreview);
+  document.addEventListener('click', event => {
+    if (!popup.contains(event.target) && !event.target.closest('[data-social]') && popup.classList.contains('is-open')) closePreview();
   });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && popup.classList.contains('is-open')) closePreview();
+  });
+  window.addEventListener('resize', closePreview);
+  window.addEventListener('scroll', closePreview, { passive: true });
 })();
 </script>
 </body></html>
