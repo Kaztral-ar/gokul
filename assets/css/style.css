@@ -56,3 +56,13 @@ mark{background:transparent;color:#111;font-weight:600}
 @keyframes hero-orbit{to{transform:rotate(360deg)}}
 @media(max-width:600px){.hero-banner{min-height:255px;margin-bottom:50px}.hero-banner-content{padding:40px 12px}.hero-title{letter-spacing:.08em;text-indent:.08em}.hero-coordinate{font-size:7px}.hero-coordinate-left{left:10px}.hero-coordinate-right{right:10px}}
 @media(prefers-reduced-motion:reduce){.hero-grid,.hero-banner::before,.hero-status-dot,.hero-cursor,.hero-orbit{animation:none}}
+
+/* Floating particle field banner */
+.hero-banner{background:#080808;border-color:#242424}
+.hero-grid,.hero-orbit{display:none}
+.particle-canvas{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:auto}
+.hero-banner::before{width:420px;height:260px;background:radial-gradient(ellipse,rgba(220,235,235,.075),transparent 70%);animation:hero-glow 7s ease-in-out infinite alternate}
+.hero-banner-content{pointer-events:none}
+.hero-title{letter-spacing:.16em;text-shadow:0 0 32px rgba(255,255,255,.12)}
+.hero-tags span{background:rgba(255,255,255,.025)}
+@media(max-width:600px){.hero-title{letter-spacing:.1em}}
