@@ -128,21 +128,28 @@
 <script>
 (() => {
   const role = document.querySelector('.role-rotator');
-  if (!role || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!role) return;
   const roles = ['Developer', 'Student'];
   let index = 0;
-  window.setInterval(() => {
-    role.classList.remove('flip-in');
-    role.classList.add('flip-out');
+  let busy = false;
+  const switchRole = () => {
+    if (busy) return;
+    busy = true;
+    role.classList.remove('role-flip');
+    void role.offsetWidth;
+    role.classList.add('role-flip');
     window.setTimeout(() => {
       index = (index + 1) % roles.length;
       role.textContent = roles[index];
       role.setAttribute('aria-label', roles[index]);
-      role.classList.remove('flip-out');
-      role.classList.add('flip-in');
-      window.setTimeout(() => role.classList.remove('flip-in'), 620);
-    }, 300);
-  }, 1500);
+    }, 350);
+  };
+  role.addEventListener('animationend', event => {
+    if (event.animationName !== 'roleFlip') return;
+    role.classList.remove('role-flip');
+    busy = false;
+  });
+  window.setInterval(switchRole, 1500);
 })();
 </script>
 </body></html>
