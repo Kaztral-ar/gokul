@@ -426,3 +426,74 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .footer-orbit .orbit-dot { animation: none; }
 }
+
+
+/* Compact social links with small logos beside their labels */
+.social-section { margin-top: 38px; }
+.social-section h2 {
+  margin: 0 0 12px;
+  color: #777f89;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .015em;
+}
+.social-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.social-card.social-link {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: auto;
+  min-width: 0;
+  min-height: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #e7ebf0;
+  border-radius: 9px;
+  background: #fff;
+  color: #343a40;
+  box-shadow: none;
+  text-decoration: none;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+.social-card.social-link:hover {
+  border-color: #a9c8f2;
+  background: #f7faff;
+  color: #3978cf;
+  transform: translateY(-1px);
+}
+.social-card.social-link .social-icon {
+  display: inline-flex;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: currentColor;
+  font-size: 16px;
+  line-height: 1;
+}
+.social-card.social-link .social-logo { width: 16px; height: 16px; color: currentColor; }
+.social-card.social-link .social-copy {
+  width: auto;
+  color: currentColor;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+}
+.social-card.social-link .social-arrow {
+  display: inline;
+  margin-left: 1px;
+  color: #9aa3ae;
+  font-size: 10px;
+}
+@media (max-width: 600px) {
+  .social-section { margin-top: 30px; }
+  .social-grid { gap: 7px; }
+  .social-card.social-link { min-height: 32px; height: 32px; gap: 6px; padding: 0 8px; }
+  .social-card.social-link .social-copy { font-size: 10px; }
+  .social-card.social-link .social-icon { width: 15px; height: 15px; flex-basis: 15px; font-size: 14px; }
+  .social-card.social-link .social-logo { width: 14px; height: 14px; }
+}
