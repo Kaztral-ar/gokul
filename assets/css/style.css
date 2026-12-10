@@ -1,3 +1,9 @@
+/* Prevent normal text selection across the page */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* Base layout */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
