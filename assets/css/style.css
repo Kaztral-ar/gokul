@@ -328,3 +328,51 @@ body {
 
 /* Smaller Find me elsewhere heading */
 .social-heading-row h2 { font-size: 8px; letter-spacing: .11em; }
+
+
+/* Minimal animated cloud-flow footer, based on the hand-drawn reference */
+.cloud-footer {
+  width: min(90vw, 760px);
+  height: 112px;
+  margin: 38px auto 18px;
+  overflow: hidden;
+  position: relative;
+}
+.cloud-flow {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cloud-line {
+  fill: none;
+  stroke: #8fb9f3;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: .72;
+  stroke-dasharray: 14 8;
+  animation: cloudDrift 12s linear infinite;
+}
+.cloud-line-two {
+  stroke: #b9d5ff;
+  stroke-width: 2;
+  opacity: .82;
+  animation-duration: 16s;
+  animation-direction: reverse;
+}
+.cloud-line-three {
+  stroke: #6f9edc;
+  stroke-width: 1.7;
+  opacity: .48;
+  animation-duration: 20s;
+}
+@keyframes cloudDrift {
+  to { stroke-dashoffset: -220; }
+}
+@media (max-width: 600px) {
+  .cloud-footer { width: 86vw; height: 88px; margin-top: 30px; }
+  .cloud-line { stroke-width: 2.8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud-line { animation: none; }
+}
