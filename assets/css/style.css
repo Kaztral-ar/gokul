@@ -32,37 +32,26 @@ mark{background:transparent;color:#111;font-weight:600}
 .preview-visit{grid-column:2;justify-self:start;padding:6px 10px;border-radius:7px;background:#222;color:#fff;text-decoration:none;font-size:10px;font-weight:600;transition:background .2s ease}.preview-visit:hover{background:#444}
 @media(max-width:600px){.profile-modal{width:min(280px,calc(100vw - 28px))}.profile-preview{padding:14px}}
 
-/* Animated KAZTRAL hero banner */
-.hero-banner{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:290px;margin:0 0 62px;overflow:hidden;border:1px solid #292929;border-radius:4px;background:#090909;color:#f5f5f5}
-.hero-grid{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);animation:hero-grid-drift 18s linear infinite}
-.hero-banner::before{content:"";position:absolute;z-index:-1;width:340px;height:240px;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(255,255,255,.13),rgba(255,255,255,.035) 42%,transparent 72%);filter:blur(8px);animation:hero-glow 5s ease-in-out infinite alternate}
-.hero-banner-content{position:relative;z-index:2;text-align:center;padding:48px 20px}
-.hero-kicker{display:inline-flex;align-items:center;gap:9px;color:#a6a6a6;font:10px "DM Sans",sans-serif;letter-spacing:.24em}
-.hero-status-dot{width:6px;height:6px;border-radius:50%;background:#c9f7df;box-shadow:0 0 12px #c9f7df;animation:hero-pulse 1.8s ease-in-out infinite}
-.hero-title{margin:15px 0 5px;color:#f5f5f5;font:600 clamp(42px,9vw,76px)/1 "DM Sans",sans-serif;letter-spacing:.12em;text-indent:.12em}
-.hero-cursor{display:inline-block;margin-left:2px;color:#bdbdbd;animation:hero-blink 1s steps(2,start) infinite}
-.hero-subtitle{margin:15px 0 19px;color:#aaa;font:13px "DM Sans",sans-serif;letter-spacing:.22em}
-.hero-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
-.hero-tags span{padding:6px 9px;border:1px solid #343434;border-radius:2px;color:#bdbdbd;font:8px "DM Sans",sans-serif;letter-spacing:.15em}
-.hero-orbit{position:absolute;z-index:0;width:180px;height:180px;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
-.hero-orbit-one{left:-92px;top:-112px;animation:hero-orbit 20s linear infinite}
-.hero-orbit-two{right:-110px;bottom:-130px;width:250px;height:250px;border-style:dashed;animation:hero-orbit 30s linear infinite reverse}
-.hero-coordinate{position:absolute;bottom:15px;color:#666;font:8px "DM Sans",sans-serif;letter-spacing:.16em}
-.hero-coordinate-left{left:17px}.hero-coordinate-right{right:17px}
-@keyframes hero-grid-drift{to{background-position:34px 34px}}
-@keyframes hero-glow{to{opacity:.55;transform:translate(-50%,-50%) scale(1.2)}}
-@keyframes hero-pulse{50%{opacity:.45;box-shadow:0 0 3px #c9f7df}}
-@keyframes hero-blink{to{visibility:hidden}}
-@keyframes hero-orbit{to{transform:rotate(360deg)}}
-@media(max-width:600px){.hero-banner{min-height:255px;margin-bottom:50px}.hero-banner-content{padding:40px 12px}.hero-title{letter-spacing:.08em;text-indent:.08em}.hero-coordinate{font-size:7px}.hero-coordinate-left{left:10px}.hero-coordinate-right{right:10px}}
-@media(prefers-reduced-motion:reduce){.hero-grid,.hero-banner::before,.hero-status-dot,.hero-cursor,.hero-orbit{animation:none}}
 
-/* Floating particle field banner */
-.hero-banner{background:#080808;border-color:#242424}
-.hero-grid,.hero-orbit{display:none}
-.particle-canvas{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:auto}
-.hero-banner::before{width:420px;height:260px;background:radial-gradient(ellipse,rgba(220,235,235,.075),transparent 70%);animation:hero-glow 7s ease-in-out infinite alternate}
-.hero-banner-content{pointer-events:none}
-.hero-title{letter-spacing:.16em;text-shadow:0 0 32px rgba(255,255,255,.12)}
-.hero-tags span{background:rgba(255,255,255,.025)}
-@media(max-width:600px){.hero-title{letter-spacing:.1em}}
+/* One Piece image banner */
+.image-banner {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1536 / 457;
+  min-height: 0;
+  margin: 0 0 62px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 4px;
+  background: #eaf4fa;
+}
+.image-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+@media (max-width: 600px) {
+  .image-banner { margin-bottom: 50px; }
+}
