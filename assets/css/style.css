@@ -136,3 +136,17 @@ body {
 .open-source-highlight::before {
   content: none;
 }
+
+
+/* Keep highlighted words black; use blue only for the wavy underline */
+.bio mark,
+.bio em,
+.marker-highlight,
+.open-source-link,
+.open-source-highlight {
+  color: #171717 !important;
+}
+.marker-highlight,
+.open-source-highlight {
+  text-decoration-color: #3978cf;
+}
