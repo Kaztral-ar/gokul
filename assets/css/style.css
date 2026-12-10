@@ -170,3 +170,20 @@ body {
   text-underline-offset: .13em;
   text-decoration-skip-ink: none;
 }
+
+
+/* Softer light-blue marker and slightly smaller highlighted lettering */
+.bio mark,
+.bio em,
+.marker-highlight,
+.open-source-highlight {
+  color: #171717 !important;
+  background: #dcecff;
+  font-size: .92em;
+  font-weight: 600;
+  border-radius: .12em;
+  padding: 0 .12em;
+  text-decoration-color: #78aef0;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .12em;
+}
