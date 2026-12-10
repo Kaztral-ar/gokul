@@ -10,67 +10,73 @@
   video.disablePictureInPicture = true;
   video.setAttribute("controlsList", "nodownload noplaybackrate noremoteplayback");
   video.setAttribute("disablepictureinpicture", "");
+  video.setAttribute("preload", "auto");
   video.volume = 1;
 
-  let soundUnlocked = false;
   let footerVisible = false;
+  let audioUnlocked = false;
+  let retrying = false;
 
-  const playVideo = (sound = soundUnlocked) => {
-    video.muted = !sound;
+  const startPlayback = async (withSound = audioUnlocked) => {
+    if (retrying) return;
+    retrying = true;
+    video.muted = !withSound;
     video.volume = 1;
-    video.play().catch(() => {
-      // If audible autoplay is blocked, continue the banner silently.
-      if (sound) {
+    try {
+      await video.play();
+    } catch {
+      // Audible autoplay is restricted by browsers; keep the video running muted.
+      if (withSound) {
         video.muted = true;
-        video.play().catch(() => {});
+        try { await video.play(); } catch {}
       }
-    });
+    } finally {
+      retrying = false;
+    }
   };
 
-  const unlockSound = () => {
-    soundUnlocked = true;
+  const tryFooterAudio = () => {
+    if (!footerVisible) return;
+    startPlayback(audioUnlocked);
+  };
+
+  const unlockAudio = () => {
+    audioUnlocked = true;
     video.muted = false;
     video.volume = 1;
-    if (footerVisible || !video.paused) playVideo(true);
+    if (footerVisible) startPlayback(true);
   };
-
-  const attemptScrollAudio = () => {
-    if (!footerVisible) return;
-    // Browsers may reject sound started by scrolling; a tap/key interaction
-    // also unlocks it through unlockSound().
-    if (soundUnlocked) playVideo(true);
-    else playVideo(true);
-  };
-
-  footer.addEventListener("contextmenu", event => event.preventDefault());
-  video.addEventListener("contextmenu", event => event.preventDefault());
-  video.addEventListener("dragstart", event => event.preventDefault());
 
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       footerVisible = entry.isIntersecting;
-      if (footerVisible) attemptScrollAudio();
+      if (footerVisible) tryFooterAudio();
     }
   }, { threshold: 0.15 });
   observer.observe(footer);
 
-  window.addEventListener("scroll", attemptScrollAudio, { passive: true });
-  window.addEventListener("touchmove", attemptScrollAudio, { passive: true });
-  window.addEventListener("pointerdown", unlockSound, { once: true });
-  window.addEventListener("touchstart", unlockSound, { once: true, passive: true });
-  window.addEventListener("keydown", unlockSound, { once: true });
+  window.addEventListener("scroll", tryFooterAudio, { passive: true });
+  window.addEventListener("touchmove", tryFooterAudio, { passive: true });
+  window.addEventListener("pointerdown", unlockAudio, { once: true, passive: true });
+  window.addEventListener("touchstart", unlockAudio, { once: true, passive: true });
+  window.addEventListener("keydown", unlockAudio, { once: true });
 
   video.addEventListener("pause", () => {
-    if (!video.ended) playVideo(soundUnlocked);
+    if (!video.ended) startPlayback(audioUnlocked);
   });
   video.addEventListener("ended", () => {
     video.currentTime = 0;
-    playVideo(soundUnlocked);
+    startPlayback(audioUnlocked);
   });
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && footerVisible && video.paused) playVideo(soundUnlocked);
+    if (!document.hidden && video.paused) startPlayback(audioUnlocked);
   });
 
+  video.addEventListener("contextmenu", event => event.preventDefault());
+  video.addEventListener("dragstart", event => event.preventDefault());
+  footer.addEventListener("contextmenu", event => event.preventDefault());
+
+  // Start muted so autoplay can begin; scrolling into view retries audio.
   video.muted = true;
-  playVideo(false);
+  startPlayback(false);
 })();
