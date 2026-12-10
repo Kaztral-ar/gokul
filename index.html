@@ -11,7 +11,7 @@
 </div>
 
 <article class="bio" id="about">
-<p>I’m a <span class="role-rotator" aria-live="polite" aria-label="developer">developer</span><span class="role-period">.</span></p>
+<p>I’m a <span class="role-rotator" aria-live="polite" aria-label="Developer">Developer</span><span class="role-period">.</span></p>
 <p>I’m a <span class="marker-highlight">BDS student</span>, figuring out dentistry while building my own thing in tech. A lot of what I do revolves around building <em>web experiences</em>, bots, and creative builds.</p>
 <p>I’m into <a class="open-source-link" href="https://github.com/Kaztral-ar?tab=repositories" target="_blank" rel="noopener"><span class="open-source-highlight">open source</span> <span aria-hidden="true">↗</span></a>, backend stuff, and everything happening behind the scenes. I like going down the rabbit hole, figuring out how things work, contributing where I can, and making things better along the way.</p>
 </article>
@@ -128,9 +128,11 @@
 <script>
 (() => {
   const role = document.querySelector('.role-rotator');
-  if (!role || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const roles = ['developer', 'BDS student'];
+  if (!role) return;
+  const roles = ['Developer', 'Student'];
   let index = 0;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches) return;
   window.setInterval(() => {
     role.classList.add('is-changing');
     window.setTimeout(() => {
@@ -138,8 +140,8 @@
       role.textContent = roles[index];
       role.setAttribute('aria-label', roles[index]);
       role.classList.remove('is-changing');
-    }, 260);
-  }, 2400);
+    }, 420);
+  }, 2600);
 })();
 </script>
 </body></html>

@@ -206,22 +206,26 @@ body {
 }
 
 
-/* Smoothly rotate the intro identity between developer and BDS student */
+/* Clean, unhighlighted role switch with a smooth vertical flip */
 .role-rotator {
   display: inline-block;
   color: #171717;
   font-weight: 600;
-  background: #dcecff;
-  border-radius: .12em;
-  padding: 0 .12em;
-  text-decoration: underline wavy #78aef0 1px;
-  text-underline-offset: .12em;
-  transition: opacity .26s ease, transform .26s ease, filter .26s ease;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  text-decoration: none;
+  transform-origin: 50% 60%;
+  transition: opacity .42s cubic-bezier(.22,1,.36,1),
+              transform .42s cubic-bezier(.22,1,.36,1),
+              filter .42s ease;
+  will-change: opacity, transform, filter;
 }
 .role-rotator.is-changing {
   opacity: 0;
-  transform: translateY(7px);
-  filter: blur(2px);
+  transform: translateY(-12px) rotateX(35deg) scale(.96);
+  filter: blur(5px);
 }
 .role-period { color: #747b84; }
 @media (prefers-reduced-motion: reduce) {
