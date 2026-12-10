@@ -1,6 +1,11 @@
 (() => {
   const video = document.querySelector("#footer-video");
   const footer = document.querySelector("#site-footer");
+  const banner = document.querySelector(".image-banner");
+  if (banner) {
+    banner.addEventListener("contextmenu", event => event.preventDefault());
+    banner.addEventListener("dragstart", event => event.preventDefault());
+  }
   if (!video || !footer) return;
 
   video.loop = true;
