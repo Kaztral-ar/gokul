@@ -497,3 +497,83 @@ body {
   .social-card.social-link .social-icon { width: 15px; height: 15px; flex-basis: 15px; font-size: 14px; }
   .social-card.social-link .social-logo { width: 14px; height: 14px; }
 }
+
+
+/* KAZTRAL pixel signature footer */
+.kaztral-footer {
+  position: relative;
+  width: 100%;
+  margin-top: 112px;
+  overflow: hidden;
+  background: #fbfcfb;
+  border-top: 1px solid #edf0ee;
+}
+.kaztral-footer-meta {
+  width: min(90vw, 760px);
+  margin: 0 auto;
+  padding: 24px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #8b9290;
+  font-size: 11px;
+  letter-spacing: .025em;
+}
+.kaztral-footer-meta strong {
+  color: #343d3a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.kaztral-pixel-stage {
+  position: relative;
+  height: 260px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+#kaztral-pixels {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.kaztral-wordmark {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  transform: translate(-50%,-50%);
+  color: transparent;
+  font: 800 clamp(42px, 13vw, 108px)/1 monospace;
+  letter-spacing: .025em;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+.kaztral-top {
+  position: absolute;
+  right: max(5vw, calc((100vw - 760px)/2));
+  bottom: 24px;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1.5px solid #687a74;
+  border-radius: 50%;
+  background: rgba(255,255,255,.9);
+  color: #35443f;
+  font: 300 30px/1 Inter, sans-serif;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease, border-color .2s ease;
+}
+.kaztral-top:hover { transform: translateY(-3px); background: #eef7f3; border-color: #75a99a; }
+@media (max-width:600px) {
+  .kaztral-footer { margin-top: 82px; }
+  .kaztral-footer-meta { gap: 8px; font-size: 10px; }
+  .kaztral-footer-meta strong { font-size: 11px; }
+  .kaztral-pixel-stage { height: 205px; }
+  .kaztral-top { width: 46px; height: 46px; right: 6vw; bottom: 18px; font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kaztral-top { transition: none; }
+}
