@@ -71,26 +71,12 @@ body {
   backface-visibility: hidden;
   animation: role-rotate 1.2s ease-in-out infinite;
 }
-
 @keyframes role-rotate {
-  0%, 34%, 100% {
-    opacity: 1;
-    transform: perspective(700px) rotateX(0deg);
-  }
-  43% {
-    opacity: 0;
-    transform: perspective(700px) rotateX(90deg);
-  }
-  51% {
-    opacity: 0;
-    transform: perspective(700px) rotateX(-90deg);
-  }
-  60% {
-    opacity: 1;
-    transform: perspective(700px) rotateX(0deg);
-  }
+  0%, 34%, 100% { opacity: 1; transform: perspective(700px) rotateX(0deg); }
+  43% { opacity: 0; transform: perspective(700px) rotateX(90deg); }
+  51% { opacity: 0; transform: perspective(700px) rotateX(-90deg); }
+  60% { opacity: 1; transform: perspective(700px) rotateX(0deg); }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .role-rotator { animation: none; }
 }
@@ -155,25 +141,59 @@ body {
   line-height: 1;
 }
 .pinterest-icon { font-family: Georgia, serif; font-style: italic; }
-.social-logo {
-  display: block;
-  width: 16px;
-  height: 16px;
-  color: currentColor;
+.social-logo { display: block; width: 16px; height: 16px; color: currentColor; }
+.social-copy { width: auto; color: currentColor; font-size: 11px; font-weight: 500; line-height: 1; }
+.social-arrow { display: inline; margin-left: 1px; color: #9aa3ae; font-size: 10px; }
+
+/* Full-width looping footer video */
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: clamp(210px, 34vw, 340px);
+  width: 100%;
+  overflow: hidden;
+  place-items: center;
+  background: #10151d;
+  color: #fff;
 }
-.social-copy {
-  width: auto;
-  color: currentColor;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1;
+.footer-video,
+.footer-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.social-arrow {
-  display: inline;
-  margin-left: 1px;
-  color: #9aa3ae;
-  font-size: 10px;
+.footer-video { z-index: -2; object-fit: cover; }
+.footer-shade {
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(5, 10, 18, .56), rgba(5, 10, 18, .22), rgba(5, 10, 18, .56));
 }
+.footer-content {
+  display: flex;
+  width: min(90vw, 760px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.footer-brand {
+  color: #fff;
+  font-size: clamp(22px, 4vw, 34px);
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.footer-sound {
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 999px;
+  padding: 9px 14px;
+  background: rgba(0,0,0,.24);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.footer-sound:hover { background: rgba(255,255,255,.16); }
+.footer-sound:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* Responsive layout */
 @media (max-width: 600px) {
@@ -183,22 +203,14 @@ body {
   .bio p { margin-bottom: 28px; }
   .social-section { margin-top: 30px; }
   .social-grid { gap: 7px; }
-  .social-card.social-link {
-    min-height: 32px;
-    height: 32px;
-    gap: 6px;
-    padding: 0 8px;
-  }
+  .social-card.social-link { min-height: 32px; height: 32px; gap: 6px; padding: 0 8px; }
   .social-card.social-link .social-copy { font-size: 10px; }
   .social-card.social-link .social-icon {
-    flex-basis: 15px;
-    width: 15px;
-    height: 15px;
-    font-size: 14px;
+    flex-basis: 15px; width: 15px; height: 15px; font-size: 14px;
   }
   .social-card.social-link .social-logo { width: 14px; height: 14px; }
+  .footer-content { flex-direction: column; justify-content: center; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .social-card.social-link { transition: none; }
