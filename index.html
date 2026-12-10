@@ -4,7 +4,7 @@
 <title>Gokul AR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css"></head>
+<link rel="stylesheet" href="assets/css/style.css?v=role-fix-1"></head>
 <body><main class="page">
 <div class="hero-banner image-banner" aria-label="One Piece ship banner">
   <img src="assets/banner.jpg" alt="One Piece pirate ship sailing beneath a blue sky" />
@@ -124,32 +124,52 @@
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && popup.classList.contains('is-open')) closePreview(); });
   window.addEventListener('resize', closePreview); window.addEventListener('scroll', closePreview, { passive: true });
 })();
-
+</script>
 <script>
 (() => {
   const role = document.querySelector('.role-rotator');
   if (!role) return;
+
   const roles = ['Developer', 'Student'];
+  const intervalMs = 1500;
+  const animationMs = 700;
   let index = 0;
   let busy = false;
-  const switchRole = () => {
+  let cleanupTimer = null;
+
+  function finishFlip() {
+    role.classList.remove('role-flip');
+    busy = false;
+    if (cleanupTimer !== null) {
+      window.clearTimeout(cleanupTimer);
+      cleanupTimer = null;
+    }
+  }
+
+  function switchRole() {
     if (busy) return;
     busy = true;
+
     role.classList.remove('role-flip');
     void role.offsetWidth;
     role.classList.add('role-flip');
+
     window.setTimeout(() => {
       index = (index + 1) % roles.length;
       role.textContent = roles[index];
       role.setAttribute('aria-label', roles[index]);
-    }, 350);
-  };
+    }, animationMs / 2);
+
+    cleanupTimer = window.setTimeout(finishFlip, animationMs + 100);
+  }
+
   role.addEventListener('animationend', event => {
-    if (event.animationName !== 'roleFlip') return;
-    role.classList.remove('role-flip');
-    busy = false;
+    if (event.target === role && event.animationName === 'roleFlip') {
+      finishFlip();
+    }
   });
-  window.setInterval(switchRole, 1500);
+
+  window.setInterval(switchRole, intervalMs);
 })();
 </script>
 </body></html>
