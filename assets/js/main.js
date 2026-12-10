@@ -1,8 +1,7 @@
 (() => {
   const footer = document.querySelector("#site-footer");
   const video = document.querySelector("#footer-video");
-  const soundButton = document.querySelector("#footer-sound");
-  if (!footer || !video || !soundButton) return;
+  if (!footer || !video) return;
 
   video.muted = false;
   video.defaultMuted = false;
@@ -10,28 +9,26 @@
   video.loop = true;
   video.playsInline = true;
 
-  const startWithSound = async () => {
+  let footerVisible = false;
+  const playAudibly = () => {
+    if (!footerVisible) return;
     video.muted = false;
     video.volume = 1;
-    try {
-      await video.play();
-      soundButton.hidden = true;
-    } catch {
-      // Browsers may block audible autoplay until a user gesture.
-      soundButton.hidden = false;
-      soundButton.textContent = "Tap to play with sound";
-    }
+    video.play().catch(() => {
+      // Audible autoplay may be blocked by the browser's media policy.
+    });
   };
 
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (entry.isIntersecting) startWithSound();
+      footerVisible = entry.isIntersecting;
+      if (footerVisible) playAudibly();
       else video.pause();
     }
   }, { threshold: 0.15 });
   observer.observe(footer);
 
-  soundButton.addEventListener("click", async () => {
-    await startWithSound();
-  });
+  // Re-attempt when the visitor scrolls the footer into view.
+  window.addEventListener("scroll", playAudibly, { passive: true });
+  window.addEventListener("touchmove", playAudibly, { passive: true });
 })();
