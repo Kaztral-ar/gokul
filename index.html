@@ -4,7 +4,7 @@
 <title>Gokul AR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=kaztral-footer-2"></head>
+<link rel="stylesheet" href="assets/css/style.css?v=kaztral-pixels-4"></head>
 <body><main class="page">
 <div class="hero-banner image-banner" aria-label="One Piece ship banner"><img src="assets/banner.png" alt="Anime pirate ship sailing across the sea" /></div>
 <article class="bio" id="about">
@@ -44,17 +44,18 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mask = document.createElement('canvas');
   const mctx = mask.getContext('2d');
-  let width=0,height=0,points=[],frame=0,assembleAt=performance.now()+2600,lastTime=0;
+  let width=0,height=0,points=[],frame=0,assembleAt=performance.now()+2800,lastTime=0;
   const pointer={x:-1000,y:-1000,active:false};
   function resize(){
     const rect=stage.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
     width=rect.width;height=rect.height;
+    if(!width||!height)return;
     canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
     canvas.style.width=width+'px';canvas.style.height=height+'px';
     ctx.setTransform(dpr,0,0,dpr,0,0);
     mask.width=Math.ceil(width);mask.height=Math.ceil(height);
     mctx.clearRect(0,0,width,height);
-    mctx.fillStyle='#000';mctx.textAlign='center';mctx.textBaseline='middle';
+    mctx.fillStyle='#fff';mctx.textAlign='center';mctx.textBaseline='middle';
     const fontSize=Math.min(100,Math.max(38,width*.14));
     mctx.font='800 '+fontSize+'px monospace';
     mctx.fillText('KAZTRAL',width/2,height*.56);
@@ -62,62 +63,43 @@
     const step=width<500?5:6;points=[];
     for(let y=4;y<height-4;y+=step){
       for(let x=3;x<width-3;x+=step){
-        const inside=data[(Math.floor(y)*mask.width+Math.floor(x))*4+3]>80;
-        const target=inside;
-        if(target||Math.random()<.24){
-          const tx=target?x:Math.random()*width;
-          const ty=target?y:Math.random()*height;
-          points.push({x:Math.random()*width,y:Math.random()*height,tx,ty,target,phase:Math.random()*6.28,vx:0,vy:0});
-        }
+        const target=data[(Math.floor(y)*mask.width+Math.floor(x))*4+3]>80;
+        if(target||Math.random()<.42)points.push({x:Math.random()*width,y:Math.random()*height,tx:x,ty:y,target,phase:Math.random()*6.28,vx:0,vy:0});
       }
     }
-    assembleAt=performance.now()+2600;
+    assembleAt=performance.now()+2800;
   }
   function interact(e){
     const r=stage.getBoundingClientRect();
     pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;pointer.active=true;
-    assembleAt=performance.now()+2400;
+    assembleAt=performance.now()+2500;
   }
   stage.addEventListener('pointerdown',interact,{passive:true});
   stage.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.buttons===0)interact(e);},{passive:true});
   stage.addEventListener('pointerleave',()=>{pointer.active=false;},{passive:true});
   function draw(now){
+    if(!width||!height)return;
     const dt=Math.min(32,now-(lastTime||now));lastTime=now;
     const assembling=now>=assembleAt;
     ctx.clearRect(0,0,width,height);
     for(const p of points){
-      if(assembling&&p.target){
-        p.vx+=(p.tx-p.x)*.012;p.vy+=(p.ty-p.y)*.012;
-      }else if(!p.target){
-        p.vx+=(Math.sin(now*.0007+p.phase)*.025-p.vx)*.025;
-        p.vy+=(Math.cos(now*.0006+p.phase)*.025-p.vy)*.025;
-      }else{
-        p.vx+=(Math.sin(now*.001+p.phase)*.12-p.vx)*.03;
-        p.vy+=(Math.cos(now*.0012+p.phase)*.12-p.vy)*.03;
-      }
+      if(assembling&&p.target){p.vx+=(p.tx-p.x)*.014;p.vy+=(p.ty-p.y)*.014;}
+      else{p.vx+=(Math.sin(now*.0008+p.phase)*.035-p.vx)*.035;p.vy+=(Math.cos(now*.0007+p.phase)*.035-p.vy)*.035;}
       if(pointer.active){
         const dx=p.x-pointer.x,dy=p.y-pointer.y,d2=dx*dx+dy*dy;
-        if(d2<85*85&&d2>1){
-          const d=Math.sqrt(d2),force=(1-d/85)*1.9;
-          p.vx+=(dx/d)*force;p.vy+=(dy/d)*force;
-        }
+        if(d2<100*100&&d2>1){const d=Math.sqrt(d2),force=(1-d/100)*2.6;p.vx+=(dx/d)*force;p.vy+=(dy/d)*force;}
       }
-      p.x+=p.vx*(dt/16.67);p.y+=p.vy*(dt/16.67);
-      p.vx*=.91;p.vy*=.91;
-      if(!p.target){
-        if(p.x<-5)p.x=width+5;if(p.x>width+5)p.x=-5;
-        if(p.y<-5)p.y=height+5;if(p.y>height+5)p.y=-5;
-      }
+      p.x+=p.vx*(dt/16.67);p.y+=p.vy*(dt/16.67);p.vx*=.92;p.vy*=.92;
+      if(!p.target){if(p.x<-5)p.x=width+5;if(p.x>width+5)p.x=-5;if(p.y<-5)p.y=height+5;if(p.y>height+5)p.y=-5;}
       const settled=assembling&&p.target&&Math.hypot(p.tx-p.x,p.ty-p.y)<12;
-      const alpha=p.target?(settled?.92:.72):.32+.22*(Math.sin(now*.0015+p.phase)+1);
-      ctx.fillStyle=p.target?(settled?'rgba(67,139,122,.95)':'rgba(80,111,102,'+alpha+')'):'rgba(112,128,120,'+alpha+')';
-      const size=p.target?2.5:1.6;
+      ctx.fillStyle=p.target?(settled?'rgba(220,245,235,.98)':'rgba(168,205,190,.9)'):'rgba(205,218,211,.82)';
+      const size=p.target?3.1:2.2;
       ctx.fillRect(p.x-size/2,p.y-size/2,size,size);
     }
     if(!reduced)frame=requestAnimationFrame(draw);
   }
   document.querySelector('.kaztral-top')?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-  window.addEventListener('resize',resize,{passive:true});
+  window.addEventListener('resize',()=>{resize();if(reduced)draw(performance.now());},{passive:true});
   resize();
   if(reduced){assembleAt=0;draw(performance.now());}
   else frame=requestAnimationFrame(draw);</script>

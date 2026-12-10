@@ -589,3 +589,12 @@ body {
 .kaztral-top:hover{transform:translateY(-3px);background:#edf6f1}
 @media(max-width:600px){.kaztral-footer{margin-top:76px}.kaztral-footer-meta{gap:8px;font-size:10px}.kaztral-footer-meta strong{font-size:11px}.kaztral-pixel-stage{height:205px}.kaztral-top{width:46px;height:46px;right:6vw;bottom:16px;font-size:26px}}
 @media(prefers-reduced-motion:reduce){.kaztral-top{transition:none}}
+
+/* High-contrast KAZTRAL particle footer */
+.kaztral-footer{background:#090b0a!important;border-top:1px solid #242927!important}
+.kaztral-footer-meta{color:#a6afaa!important}
+.kaztral-footer-meta strong{color:#f0f4f1!important}
+.kaztral-pixel-stage{isolation:isolate;background:#090b0a}
+#kaztral-pixels{z-index:1;pointer-events:auto}
+.kaztral-wordmark{z-index:0;color:#fff!important;opacity:.12!important}
+.kaztral-top{z-index:2;background:rgba(9,11,10,.9)!important;color:#f2f5f3!important;border-color:#d6dfda!important}
