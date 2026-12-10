@@ -4,7 +4,7 @@
 <title>Gokul AR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=social-text-1"></head>
+<link rel="stylesheet" href="assets/css/style.css?v=kaztral-footer-2"></head>
 <body><main class="page">
 <div class="hero-banner image-banner" aria-label="One Piece ship banner"><img src="assets/banner.png" alt="Anime pirate ship sailing across the sea" /></div>
 <article class="bio" id="about">
@@ -26,6 +26,61 @@
   </div>
 </section>
 </main>
+
+<footer class="kaztral-footer" id="kaztral-footer">
+  <div class="kaztral-footer-meta"><span>© 2026</span><strong>KAZTRAL</strong><span>Made with curiosity.</span></div>
+  <div class="kaztral-pixel-stage">
+    <canvas id="kaztral-pixels" aria-hidden="true"></canvas>
+    <span class="kaztral-wordmark" aria-label="KAZTRAL">KAZTRAL</span>
+    <button class="kaztral-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+  </div>
+</footer>
+<script>
+(() => {
+  const canvas = document.getElementById('kaztral-pixels');
+  const stage = canvas && canvas.parentElement;
+  if (!canvas || !stage) return;
+  const ctx = canvas.getContext('2d');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let width = 0, height = 0, points = [], sweep = -150, frame;
+  const mask = document.createElement('canvas');
+  const mctx = mask.getContext('2d');
+  function resize() {
+    const rect = stage.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width; height = rect.height;
+    canvas.width = Math.round(width*dpr); canvas.height = Math.round(height*dpr);
+    canvas.style.width = width+'px'; canvas.style.height = height+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    mask.width = Math.ceil(width); mask.height = Math.ceil(height);
+    mctx.clearRect(0,0,width,height);
+    mctx.fillStyle = '#000'; mctx.textAlign = 'center'; mctx.textBaseline = 'middle';
+    mctx.font = '800 '+Math.min(100,Math.max(42,width*.14))+'px monospace';
+    mctx.fillText('KAZTRAL',width/2,height*.56);
+    const pixels=mctx.getImageData(0,0,mask.width,mask.height).data;
+    const step=width<500?5:6; points=[];
+    for(let y=3;y<height;y+=step) for(let x=2;x<width;x+=step) {
+      const inside=pixels[(Math.floor(y)*mask.width+Math.floor(x))*4+3]>80;
+      if(inside || Math.random()<.23) points.push({x,y,inside,phase:Math.random()*6.28});
+    }
+  }
+  function draw() {
+    ctx.clearRect(0,0,width,height);
+    const now=Date.now()*.001;
+    for(const p of points) {
+      const lit=p.inside && Math.abs(p.x-sweep)<55;
+      const alpha=.25+.18*(Math.sin(now*1.8+p.phase)+1);
+      ctx.fillStyle=p.inside?(lit?'rgba(71,143,128,.95)':'rgba(80,111,102,.8)'):'rgba(110,126,119,'+alpha+')';
+      const size=p.inside?2.5:1.5;
+      ctx.fillRect(p.x-size/2,p.y-size/2,size,size);
+    }
+    if(!reduced) { sweep=sweep>width+100?-100:sweep+1; frame=requestAnimationFrame(draw); }
+  }
+  document.querySelector('.kaztral-top')?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  window.addEventListener('resize',()=>{resize();if(reduced)draw();},{passive:true});
+  resize();draw();
+})();
+</script>
 
 
 <script>
