@@ -53,9 +53,9 @@ body {
 
 /* Footer is now only the looping video — no text, overlay, or decoration */
 .site-footer {
-  position: relative; width: 100%; max-width: 1536px;
+  position: relative; width: 100%; max-width: none;
   aspect-ratio: 1536 / 457; min-height: 0;
-  margin: 12px auto 24px; overflow: hidden; border-radius: 14px;
+  margin: 12px 0 24px; overflow: hidden; border-radius: 0;
   background: #10151d;
 }
 .footer-video {
