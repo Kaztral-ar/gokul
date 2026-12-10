@@ -30,7 +30,17 @@ mark{background:transparent;color:#111;font-weight:600}
 .preview-pinterest{background:#fff0f1;color:#bd2435;font-family:Georgia,serif;font-style:italic}.preview-github{background:#f0f0f0;color:#222}
 .preview-info h2{margin:0 22px 2px 0;color:#222;font-size:13px;font-weight:600}.preview-handle{margin:0;color:#666;font-size:10px}.preview-description{grid-column:2;margin:6px 0 10px;color:#555;font-size:10px;line-height:1.45}
 .preview-visit{grid-column:2;justify-self:start;padding:6px 10px;border-radius:7px;background:#222;color:#fff;text-decoration:none;font-size:10px;font-weight:600;transition:background .2s ease}.preview-visit:hover{background:#444}
-@media(max-width:600px){.profile-modal{width:min(280px,calc(100vw - 28px))}.profile-preview{padding:14px}}
+@media(max-width:600px){
+  .profile-modal{width:min(280px,calc(100vw - 28px))}
+  .profile-preview{padding:14px}
+  .social-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .social-card{flex-direction:column;justify-content:center;gap:7px;min-height:96px;padding:10px 4px;text-align:center;border-radius:11px}
+  .social-icon{flex-basis:32px;width:32px;height:32px;font-size:18px}
+  .social-copy{flex:none;width:100%;gap:2px}
+  .social-copy strong{font-size:10px}
+  .social-copy small{font-size:8px}
+  .social-arrow{display:none}
+}
 
 
 /* One Piece image banner */
