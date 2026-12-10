@@ -222,12 +222,28 @@ body {
   will-change: transform, opacity;
 }
 .role-rotator.role-flip {
-  animation: roleFlip .7s cubic-bezier(.65,0,.35,1) both;
+  animation: roleFlip .7s cubic-bezier(.76,0,.24,1) both;
 }
 @keyframes roleFlip {
-  0% { opacity: 1; transform: perspective(700px) rotateX(0deg) translateY(0); }
-  45% { opacity: .58; transform: perspective(700px) rotateX(90deg) translateY(-5px); }
-  55% { opacity: .58; transform: perspective(700px) rotateX(-90deg) translateY(5px); }
-  100% { opacity: 1; transform: perspective(700px) rotateX(0deg) translateY(0); }
+  0% {
+    opacity: 1;
+    filter: blur(0);
+    transform: perspective(900px) rotateX(0deg) translateY(0) scale(1);
+  }
+  42% {
+    opacity: .42;
+    filter: blur(1.2px);
+    transform: perspective(900px) rotateX(82deg) translateY(-6px) scale(.97);
+  }
+  58% {
+    opacity: .42;
+    filter: blur(1.2px);
+    transform: perspective(900px) rotateX(-82deg) translateY(6px) scale(.97);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: perspective(900px) rotateX(0deg) translateY(0) scale(1);
+  }
 }
 .role-period { color: #747b84; }
