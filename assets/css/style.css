@@ -53,9 +53,9 @@ body {
 
 /* Footer is now only the looping video — no text, overlay, or decoration */
 .site-footer {
-  position: relative; width: 100%; max-width: none;
+  position: relative; width: min(90vw, 760px); max-width: 1536px;
   aspect-ratio: 1536 / 457; min-height: 0;
-  margin: 12px 0 24px; overflow: hidden; border-radius: 0;
+  margin: 12px auto 24px; overflow: hidden; border-radius: 5px;
   background: #10151d;
 }
 .footer-video {
@@ -71,7 +71,7 @@ body {
   .social-card.social-link .social-copy { font-size: 10px; }
   .social-card.social-link .social-icon { flex-basis: 15px; width: 15px; height: 15px; font-size: 14px; }
   .social-card.social-link .social-logo { width: 14px; height: 14px; }
-  .site-footer { width: 100%; min-height: 0; aspect-ratio: 1536 / 457; margin-bottom: 14px; border-radius: 0; }
+  .site-footer { width: 86vw; min-height: 0; aspect-ratio: 1536 / 457; margin: 12px auto 14px; border-radius: 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
