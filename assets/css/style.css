@@ -187,3 +187,20 @@ body {
   text-decoration-thickness: 1px;
   text-underline-offset: .12em;
 }
+
+
+/* Slightly smaller typography throughout the site */
+.name { font-size: clamp(24px, 4.05vw, 35px); }
+.bio { font-size: clamp(16px, 2.38vw, 20.5px); }
+.bottom-links { font-size: clamp(18px, 2.7vw, 24px); }
+.social-heading-row h2 { font-size: 10px; }
+.social-copy strong { font-size: 11px; }
+.social-copy small { font-size: 9px; }
+.sketch-bubble { font-size: .44em; }
+.preview-info h2 { font-size: 12px; }
+.preview-handle, .preview-description { font-size: 9px; }
+.preview-visit { font-size: 9px; }
+@media (max-width: 600px) {
+  .bio { font-size: 16px; }
+  .bottom-links { font-size: 18px; }
+}
