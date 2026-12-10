@@ -63,7 +63,7 @@ body {
   transform-origin: 50% 50%;
   transform-style: preserve-3d;
   backface-visibility: hidden;
-  animation: role-rotate 5s ease-in-out infinite;
+  animation: role-rotate 1.2s ease-in-out infinite;
 }
 
 @keyframes role-rotate {
