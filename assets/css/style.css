@@ -330,49 +330,52 @@ body {
 .social-heading-row h2 { font-size: 8px; letter-spacing: .11em; }
 
 
-/* Minimal animated cloud-flow footer, based on the hand-drawn reference */
-.cloud-footer {
+
+/* Floral thank-you footer */
+.visit-footer {
   width: min(90vw, 760px);
-  height: 112px;
-  margin: 38px auto 18px;
+  margin: 70px auto 34px;
+  padding: 34px 0 24px;
+  text-align: center;
+  border-top: 1px solid #e8e8e8;
+}
+.footer-rule { display: none; }
+.footer-art {
+  width: min(100%, 650px);
+  height: 148px;
+  margin: 0 auto -6px;
   overflow: hidden;
-  position: relative;
 }
-.cloud-flow {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+.footer-art svg { width: 100%; height: 100%; overflow: visible; }
+.footer-art .stem { fill: none; stroke: #648c6c; stroke-width: 5; stroke-linecap: round; }
+.footer-art .leaf { fill: #7da987; stroke: #5e8769; stroke-width: 1.5; }
+.footer-art .petals { stroke: rgba(255,255,255,.62); stroke-width: 2; }
+.footer-art .coral { fill: #ed967e; }
+.footer-art .gold { fill: #efbd54; }
+.footer-art .lavender { fill: #9b83d7; }
+.footer-art .pink { fill: #e89aaf; }
+.footer-art .orange { fill: #eaa16a; }
+.footer-art .red { fill: #d96e70; }
+.footer-art .center { fill: #f7d88a; stroke: rgba(255,255,255,.65); stroke-width: 2; }
+.visit-footer h2 {
+  margin: -4px 0 12px;
+  color: #171717;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(32px, 6vw, 58px);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.12;
 }
-.cloud-line {
-  fill: none;
-  stroke: #8fb9f3;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  opacity: .72;
-  stroke-dasharray: 14 8;
-  animation: cloudDrift 12s linear infinite;
-}
-.cloud-line-two {
-  stroke: #b9d5ff;
-  stroke-width: 2;
-  opacity: .82;
-  animation-duration: 16s;
-  animation-direction: reverse;
-}
-.cloud-line-three {
-  stroke: #6f9edc;
-  stroke-width: 1.7;
-  opacity: .48;
-  animation-duration: 20s;
-}
-@keyframes cloudDrift {
-  to { stroke-dashoffset: -220; }
+.visit-footer p {
+  margin: 0;
+  color: #81858d;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(16px, 2.8vw, 24px);
+  font-style: italic;
 }
 @media (max-width: 600px) {
-  .cloud-footer { width: 86vw; height: 88px; margin-top: 30px; }
-  .cloud-line { stroke-width: 2.8; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cloud-line { animation: none; }
+  .visit-footer { width: 86vw; margin-top: 54px; padding-top: 26px; }
+  .footer-art { height: 112px; }
+  .visit-footer h2 { font-size: clamp(27px, 8vw, 38px); }
+  .visit-footer p { font-size: 15px; }
 }
