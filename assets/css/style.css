@@ -61,10 +61,10 @@ mark{background:transparent;color:#111;font-weight:600}
   height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: .58;
-  filter: saturate(.78) brightness(1.08);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 48%, rgba(0,0,0,.72) 70%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 48%, rgba(0,0,0,.72) 70%, transparent 100%);
+  opacity: 1;
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 @media (max-width: 600px) {
   .image-banner { margin-bottom: 50px; }
@@ -279,37 +279,3 @@ body {
 .image-banner { margin: 0 0 62px; }
 @media (max-width: 600px) { .image-banner { margin-bottom: 50px; } }
 
-
-/* Dotted KAZTRAL wordmark layered over the banner */
-.image-banner { position: relative; }
-.banner-wordmark {
-  position: absolute;
-  z-index: 2;
-  left: 53%;
-  top: 44%;
-  transform: translateY(-50%);
-  font-family: "Inter", system-ui, sans-serif;
-  font-size: clamp(25px, 5.2vw, 52px);
-  font-weight: 800;
-  letter-spacing: .13em;
-  line-height: 1;
-  color: transparent;
-  background-image: radial-gradient(circle, rgba(24,55,91,.88) 1.15px, transparent 1.45px);
-  background-size: 5px 5px;
-  background-position: 0 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-stroke: .35px rgba(24,55,91,.18);
-  text-shadow: 0 2px 12px rgba(255,255,255,.22);
-  white-space: nowrap;
-  pointer-events: none;
-}
-@media (max-width: 600px) {
-  .banner-wordmark {
-    left: 52%;
-    top: 43%;
-    font-size: clamp(18px, 6vw, 31px);
-    letter-spacing: .1em;
-    background-size: 4px 4px;
-  }
-}
