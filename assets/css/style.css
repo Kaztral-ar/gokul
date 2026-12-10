@@ -61,6 +61,10 @@ mark{background:transparent;color:#111;font-weight:600}
   height: 100%;
   object-fit: cover;
   object-position: center;
+  opacity: .58;
+  filter: saturate(.78) brightness(1.08);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 48%, rgba(0,0,0,.72) 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 48%, rgba(0,0,0,.72) 70%, transparent 100%);
 }
 @media (max-width: 600px) {
   .image-banner { margin-bottom: 50px; }
