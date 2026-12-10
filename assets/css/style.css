@@ -150,3 +150,23 @@ body {
 .open-source-highlight {
   text-decoration-color: #3978cf;
 }
+
+
+/* Blue marker highlight + fine blue wavy underline */
+.bio mark,
+.bio em,
+.marker-highlight,
+.open-source-highlight {
+  color: #171717 !important;
+  background: #b9d5ff;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  border-radius: .12em;
+  padding: 0 .12em;
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #3978cf;
+  text-decoration-thickness: 1.15px;
+  text-underline-offset: .13em;
+  text-decoration-skip-ink: none;
+}
