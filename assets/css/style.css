@@ -55,3 +55,68 @@ mark{background:transparent;color:#111;font-weight:600}
 @media (max-width: 600px) {
   .image-banner { margin-bottom: 50px; }
 }
+
+
+/* Reference-inspired typography and blue marker highlights */
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  color: #747b84;
+}
+.bio {
+  max-width: 100%;
+  color: #747b84;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: clamp(18px, 2.65vw, 23px);
+  font-weight: 400;
+  line-height: 1.92;
+  letter-spacing: -.025em;
+}
+.bio p { margin: 0 0 30px; }
+.bio mark {
+  color: #3978cf;
+  font-weight: 700;
+}
+.bio em {
+  color: #3978cf;
+  font-style: normal;
+  font-weight: 700;
+}
+.marker-highlight {
+  color: #3978cf;
+  font-weight: 700;
+}
+.marker-highlight::before {
+  top: auto;
+  bottom: -.08em;
+  height: .2em;
+  background: #8fb9f3;
+  border-radius: 50%;
+  opacity: .9;
+  transform: rotate(-2deg);
+}
+.open-source-link {
+  color: #3978cf !important;
+  font-weight: 600;
+}
+.open-source-highlight {
+  color: #3978cf;
+}
+.open-source-highlight::before {
+  top: auto;
+  bottom: -.06em;
+  height: .18em;
+  background: #8fb9f3;
+  border-radius: 50%;
+  opacity: .9;
+  transform: rotate(-2deg);
+}
+.sketch-bubble { color: #3978cf; }
+.sketch-bubble::before, .sketch-bubble::after { border-color: #8fb9f3; }
+.sketch-arrow path { stroke: #3978cf; }
+.social-heading-row h2 { color: #8b929b; }
+.social-copy strong { color: #4e5660; }
+.social-copy small { color: #8b929b; }
+@media (max-width: 600px) {
+  .bio { font-size: 18px; line-height: 1.9; }
+  .bio p { margin-bottom: 28px; }
+}
