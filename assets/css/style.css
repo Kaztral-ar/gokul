@@ -204,3 +204,26 @@ body {
   .bio { font-size: 16px; }
   .bottom-links { font-size: 18px; }
 }
+
+
+/* Smoothly rotate the intro identity between developer and BDS student */
+.role-rotator {
+  display: inline-block;
+  color: #171717;
+  font-weight: 600;
+  background: #dcecff;
+  border-radius: .12em;
+  padding: 0 .12em;
+  text-decoration: underline wavy #78aef0 1px;
+  text-underline-offset: .12em;
+  transition: opacity .26s ease, transform .26s ease, filter .26s ease;
+}
+.role-rotator.is-changing {
+  opacity: 0;
+  transform: translateY(7px);
+  filter: blur(2px);
+}
+.role-period { color: #747b84; }
+@media (prefers-reduced-motion: reduce) {
+  .role-rotator { transition: none; }
+}
