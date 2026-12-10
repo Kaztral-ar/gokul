@@ -206,7 +206,7 @@ body {
 }
 
 
-/* Clean, unhighlighted role switch with a smooth vertical flip */
+/* Pronounced 3D card-flip transition for the changing role */
 .role-rotator {
   display: inline-block;
   color: #171717;
@@ -216,18 +216,26 @@ body {
   border-radius: 0;
   padding: 0;
   text-decoration: none;
-  transform-origin: 50% 60%;
-  transition: opacity .42s cubic-bezier(.22,1,.36,1),
-              transform .42s cubic-bezier(.22,1,.36,1),
-              filter .42s ease;
-  will-change: opacity, transform, filter;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  perspective: 600px;
+  will-change: transform, opacity;
 }
-.role-rotator.is-changing {
-  opacity: 0;
-  transform: translateY(-12px) rotateX(35deg) scale(.96);
-  filter: blur(5px);
+.role-rotator.flip-out {
+  animation: roleFlipOut .3s cubic-bezier(.55,.06,.68,.19) both;
+}
+.role-rotator.flip-in {
+  animation: roleFlipIn .62s cubic-bezier(.2,.75,.25,1.2) both;
+}
+@keyframes roleFlipOut {
+  from { opacity: 1; transform: perspective(600px) rotateX(0deg) translateY(0); }
+  to { opacity: 0; transform: perspective(600px) rotateX(90deg) translateY(-8px); }
+}
+@keyframes roleFlipIn {
+  from { opacity: 0; transform: perspective(600px) rotateX(-90deg) translateY(8px); }
+  to { opacity: 1; transform: perspective(600px) rotateX(0deg) translateY(0); }
 }
 .role-period { color: #747b84; }
 @media (prefers-reduced-motion: reduce) {
-  .role-rotator { transition: none; }
+  .role-rotator.flip-out, .role-rotator.flip-in { animation: none; }
 }

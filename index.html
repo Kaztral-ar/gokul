@@ -128,19 +128,20 @@
 <script>
 (() => {
   const role = document.querySelector('.role-rotator');
-  if (!role) return;
+  if (!role || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const roles = ['Developer', 'Student'];
   let index = 0;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (reducedMotion.matches) return;
   window.setInterval(() => {
-    role.classList.add('is-changing');
+    role.classList.remove('flip-in');
+    role.classList.add('flip-out');
     window.setTimeout(() => {
       index = (index + 1) % roles.length;
       role.textContent = roles[index];
       role.setAttribute('aria-label', roles[index]);
-      role.classList.remove('is-changing');
-    }, 420);
+      role.classList.remove('flip-out');
+      role.classList.add('flip-in');
+      window.setTimeout(() => role.classList.remove('flip-in'), 620);
+    }, 300);
   }, 2600);
 })();
 </script>
