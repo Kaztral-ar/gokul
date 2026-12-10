@@ -128,8 +128,8 @@ body {
   text-decoration-line: underline;
   text-decoration-style: wavy;
   text-decoration-color: #3978cf;
-  text-decoration-thickness: 2.5px;
-  text-underline-offset: .16em;
+  text-decoration-thickness: 1.3px;
+  text-underline-offset: .12em;
   text-decoration-skip-ink: none;
 }
 .marker-highlight::before,
