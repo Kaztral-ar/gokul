@@ -60,6 +60,20 @@ body {
   display: inline-block;
   color: #171717;
   font-weight: 600;
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  animation: role-rotate 5s ease-in-out infinite;
+}
+
+@keyframes role-rotate {
+  0%, 82%, 100% { transform: perspective(700px) rotateX(0deg); }
+  88% { transform: perspective(700px) rotateX(88deg); }
+  94% { transform: perspective(700px) rotateX(-88deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .role-rotator { animation: none; }
 }
 .open-source-link {
   color: #171717;
