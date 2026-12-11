@@ -36,17 +36,18 @@ body {
 .open-source-link { color: #171717; text-decoration: none; white-space: nowrap; }
 .open-source-link > span:last-child { display: inline-block; color: #171717; font-size: .85em; transform: translateY(-.08em); }
 .comeback-quote {
-  margin: 42px 0 34px; padding: 5px 0 5px 18px;
-  border-left: 2px solid #a9c8f2; color: #252a31;
+  margin: 34px 0 30px; padding: 3px 0 3px 14px;
+  border-left: 1px solid #c5d8f1; color: #747b84;
 }
 .comeback-quote p {
-  margin: 0 0 9px; font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(18px, 2.7vw, 23px); font-style: italic;
-  line-height: 1.55; letter-spacing: -.02em;
+  margin: 0 0 6px; font-family: "DM Mono", monospace;
+  font-size: 12px; font-weight: 400; line-height: 1.8;
+  letter-spacing: -.025em;
 }
 .comeback-quote cite {
-  color: #8a929c; font-size: 11px; font-style: normal;
-  font-weight: 600; letter-spacing: .04em;
+  color: #a0a7b0; font-family: "DM Mono", monospace;
+  font-size: 10px; font-style: normal; font-weight: 400;
+  letter-spacing: 0;
 }
 .social-section { margin-top: 38px; }
 .social-section h2 { margin: 0 0 12px; color: #777f89; font-size: 12px; font-weight: 500; letter-spacing: .015em; }
@@ -79,8 +80,8 @@ body {
   .page { width: 86vw; padding-top: 45px; }
   .image-banner { margin-bottom: 50px; }
   .bio { font-size: 16px; } .bio p { margin-bottom: 28px; }
-  .comeback-quote { margin: 34px 0 28px; padding-left: 14px; }
-  .comeback-quote p { font-size: 18px; }
+  .comeback-quote { margin: 30px 0 26px; padding-left: 12px; }
+  .comeback-quote p { font-size: 11px; }
   .social-section { margin-top: 30px; } .social-grid { gap: 7px; }
   .social-card.social-link { min-height: 32px; height: 32px; gap: 6px; padding: 0 8px; }
   .social-card.social-link .social-copy { font-size: 10px; }
