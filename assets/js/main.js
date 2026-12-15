@@ -1,4 +1,19 @@
 (() => {
+  const clock = document.querySelector("#local-clock");
+  const dateLabel = document.querySelector("#local-date");
+  const updateClock = () => {
+    const now = new Date();
+    if (clock) clock.textContent = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit",
+      hour12: true
+    }).format(now);
+    if (dateLabel) dateLabel.textContent = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata", weekday: "short", day: "2-digit", month: "short"
+    }).format(now);
+  };
+  updateClock();
+  window.setInterval(updateClock, 1000);
+
   const video = document.querySelector("#footer-video");
   const footer = document.querySelector("#site-footer");
   const banner = document.querySelector(".image-banner");
