@@ -1,12 +1,25 @@
 (() => {
-  const clock = document.querySelector("#local-clock");
+  const hourLabel = document.querySelector("#clock-hour");
+  const secondLabel = document.querySelector("#clock-second");
+  const periodLabel = document.querySelector("#clock-period");
   const dateLabel = document.querySelector("#local-date");
+  let previousSecond = "";
   const updateClock = () => {
     const now = new Date();
-    if (clock) clock.textContent = new Intl.DateTimeFormat("en-IN", {
-      timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit",
-      hour12: true
-    }).format(now);
+    const parts = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit",
+      second: "2-digit", hour12: true
+    }).formatToParts(now);
+    const part = type => parts.find(item => item.type === type)?.value ?? "";
+    if (hourLabel) hourLabel.textContent = `${part("hour")}:${part("minute")}`;
+    if (secondLabel && part("second") !== previousSecond) {
+      secondLabel.textContent = part("second");
+      secondLabel.classList.remove("tick");
+      void secondLabel.offsetWidth;
+      secondLabel.classList.add("tick");
+      previousSecond = part("second");
+    }
+    if (periodLabel) periodLabel.textContent = ` ${part("dayPeriod")}`;
     if (dateLabel) dateLabel.textContent = new Intl.DateTimeFormat("en-IN", {
       timeZone: "Asia/Kolkata", weekday: "short", day: "2-digit", month: "short"
     }).format(now);
