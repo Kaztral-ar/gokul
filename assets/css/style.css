@@ -8,7 +8,15 @@ html { scroll-behavior: smooth; }
   color: #8a929c; font-family: "DM Mono", monospace;
   font-size: 11px; line-height: 1.5; font-variant-numeric: tabular-nums;
 }
-.top-clock time { color: #343a40; font-size: 12px; letter-spacing: .02em; }
+.top-clock time { display: flex; align-items: baseline; gap: 1px; color: #343a40; font-size: 12px; letter-spacing: .02em; }
+.clock-second { display: inline-block; min-width: 2ch; text-align: center; }
+.clock-second.tick { animation: second-tick .32s ease-out; }
+@keyframes second-tick {
+  0% { opacity: .25; transform: translateY(-4px); }
+  65% { opacity: 1; transform: translateY(1px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.clock-separator { color: #a0a7b0; }
 .top-clock span { color: #a0a7b0; font-size: 9px; }
 body {
   margin: 0; background: #fff; color: #747b84;
