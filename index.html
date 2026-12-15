@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=clock-1">
+  <link rel="stylesheet" href="assets/css/style.css?v=clock-tick-1">
 </head>
 <body>
   <div class="top-clock" aria-label="Local time">
-    <time id="local-clock">--:--:--</time>
+    <time id="local-clock"><span id="clock-hour">--:--</span><span class="clock-separator">:</span><span id="clock-second" class="clock-second">--</span><span id="clock-period"></span></time>
     <span id="local-date"></span>
   </div>
   <main class="page">
